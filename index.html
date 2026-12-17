@@ -125,6 +125,11 @@ dialog .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1
 @media(max-width:520px){dialog .two{grid-template-columns:minmax(0,1fr)}}
 dialog .btn{background:var(--cardink);color:var(--card);width:100%}
 .done a{white-space:nowrap}
+dialog .st{display:grid;gap:16px}
+dialog .st[hidden]{display:none}
+dialog .stepn{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:0 0 -8px}
+dialog .alt{display:flex;justify-content:space-between;gap:12px;margin:0}
+dialog .lnk{background:none;border:0;padding:6px 0;font:500 15px Inter,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 dialog .x{position:absolute;right:16px;top:14px;border:0;background:none;font-size:30px;cursor:pointer;color:inherit;width:44px;height:44px}
 #fnote{font-size:14px;min-height:1.2em}
 h1,h2,h3,figcaption{text-wrap:balance}
@@ -223,21 +228,29 @@ h1,h2,h3,figcaption{text-wrap:balance}
 <dialog id="dlg" aria-labelledby="dh">
   <form id="kitform" novalidate>
     <button class="x" type="button" id="dx" aria-label="Close">&times;</button>
+    <p class="stepn" id="fstep">Step 1 of 2</p>
     <h3 id="dh">Get your video.</h3>
-    <p>Add a photo or the items in one kit to get a video of Honey packing it.</p>
-    <label class="drop">Photo of one packed kit<small id="fpick">Tap to choose a photo</small><input type="file" id="kitphoto" accept="image/*"></label>
-    <label>Or list the items in the kit<textarea id="fitems" rows="2" placeholder="Bottle, jar, soap carton, lip balm, box"></textarea></label>
-    <div class="two">
-      <label>Company<input id="fcompany" autocomplete="organization"></label>
-      <label>Work email<input id="femail" type="email" autocomplete="email" inputmode="email"></label>
+    <div id="s1" class="st">
+      <p>First, who should we send it to?</p>
+      <div class="two">
+        <label>Company<input id="fcompany" autocomplete="organization"></label>
+        <label>Work email<input id="femail" type="email" autocomplete="email" inputmode="email"></label>
+      </div>
+      <button class="btn" type="submit" id="fnext">Continue</button>
     </div>
-    <div class="two">
-      <label>Phone (optional)<input id="fphone" type="tel" autocomplete="tel"></label>
-      <label>Packages per week
-        <select id="fvolume"><option value="">Choose one</option><option>Under 1,000</option><option>1,000 to 10,000</option><option>10,000 to 50,000</option><option>Over 50,000</option></select>
-      </label>
+    <div id="s2" class="st" hidden>
+      <p>Add a photo or the items in one kit, and we send back a video of Honey packing it.</p>
+      <label class="drop">Photo of one packed kit<small id="fpick">Tap to choose a photo</small><input type="file" id="kitphoto" accept="image/*"></label>
+      <label>Or list the items in the kit<textarea id="fitems" rows="2" placeholder="Bottle, jar, soap carton, lip balm, box"></textarea></label>
+      <div class="two">
+        <label>Phone (optional)<input id="fphone" type="tel" autocomplete="tel"></label>
+        <label>Packages per week (optional)
+          <select id="fvolume"><option value="">Choose one</option><option>Under 1,000</option><option>1,000 to 10,000</option><option>10,000 to 50,000</option><option>Over 50,000</option></select>
+        </label>
+      </div>
+      <button class="btn" type="submit" id="fsend">Get my video</button>
+      <p class="alt"><button type="button" class="lnk" id="fback">Back</button><button type="button" class="lnk" id="fskip">Skip, just get in touch</button></p>
     </div>
-    <button class="btn" type="submit" id="fsend">Get in touch</button>
     <p id="fnote" role="status"></p>
   </form>
 </dialog>
@@ -306,39 +319,48 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 // Paste the Google Apps Script web app URL here (see honey-form-to-sheet.gs). Empty = preview mode.
 const ENDPOINT='https://script.google.com/macros/s/AKfycbzc7yAKMbNOqqMlV6QI5HrtrHkqsMkYPL0nEmOT7MHPo6ElkfBi8EA7N5aj_ER_brBZ/exec';
 const $=i=>document.getElementById(i),note=$('fnote'),form=$('kitform');
-const hasKit=()=>!!$('kitphoto').files[0]||!!$('fitems').value.trim();
-const relabel=()=>{$('fsend').textContent=hasKit()?'Get my video':'Get in touch'};
-$('kitphoto').addEventListener('change',e=>{const f=e.target.files[0];$('fpick').textContent=f?'Added: '+f.name+' (tap to change)':'Tap to choose a photo';relabel()});
-$('fitems').addEventListener('input',relabel);
-dlg.addEventListener('close',()=>{const d=dlg.querySelector('.done');if(d){d.remove();form.hidden=false;note.textContent=''}});
+let rid='',step=1;
+const show=n=>{step=n;$('s1').hidden=n!==1;$('s2').hidden=n!==2;$('fstep').textContent='Step '+n+' of 2';note.textContent=''};
+$('kitphoto').addEventListener('change',e=>{const f=e.target.files[0];$('fpick').textContent=f?'Added: '+f.name+' (tap to change)':'Tap to choose a photo'});
+const restart=()=>{form.reset();$('fpick').textContent='Tap to choose a photo';rid='';show(1)};
+dlg.addEventListener('close',()=>{const d=dlg.querySelector('.done');if(d){d.remove();form.hidden=false}restart()});
 const shrink=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82).split(',')[1])};im.onerror=no;im.src=URL.createObjectURL(f)});
 const letters=v=>(v.match(/\p{L}/gu)||[]).length;
 const rules={
   fcompany:v=>v.length<2||letters(v)<2||!/^[\p{L}\p{N}]/u.test(v)?'Enter your company name.':'',
   femail:v=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)?'':'Enter a work email, like name@company.com.',
   fphone:v=>{if(!v)return'';const d=v.replace(/\D/g,'');return /^[+\d\s().-]+$/.test(v)&&d.length>=7&&d.length<=15?'':'Enter a phone number with 7 to 15 digits, or leave it empty.'},
-  fitems:v=>!v||letters(v)>=3?'':'List the items, like: bottle, jar, box.',
-  fvolume:v=>v?'':'Choose your packages per week.'};
+  fitems:v=>!v||letters(v)>=3?'':'List the items, like: bottle, jar, box.'};
 const check=id=>{const el=$(id),msg=rules[id](el.value.trim());let n=el.parentNode.querySelector('.err');
   if(!n){n=document.createElement('span');n.className='err';n.setAttribute('role','alert');el.parentNode.appendChild(n)}
   n.textContent=msg;el.classList.toggle('bad',!!msg);el.setAttribute('aria-invalid',msg?'true':'false');return !msg};
-const checkAll=()=>{let first=null;Object.keys(rules).forEach(id=>{if(!check(id)&&!first)first=$(id)});if(first)first.focus();return !first};
+const checkIds=ids=>{let first=null;ids.forEach(id=>{if(!check(id)&&!first)first=$(id)});if(first)first.focus();return !first};
 Object.keys(rules).forEach(id=>{$(id).addEventListener('blur',()=>check(id));$(id).addEventListener('input',()=>{if($(id).classList.contains('bad'))check(id)})});
-form.addEventListener('submit',async e=>{e.preventDefault();
-  if(!checkAll())return;
+const post=body=>fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});
+const busy=b=>['fnext','fsend','fskip','fback'].forEach(i=>$(i).disabled=b);
+const finish=intent=>{form.hidden=true;note.textContent='';const d=document.createElement('div');d.className='done';d.setAttribute('role','status');
+  d.innerHTML='<h3>Got it.</h3><p>'+(intent==='video'?'We are building a copy of your kit and filming Honey packing it. Your video comes to your work email.':'Siddharth will get back to you at your work email.')+'</p><p>Questions before then? Call or text Siddharth at <a href="tel:+16284444060">+1 (628) 444-4060</a>.</p><button class="btn" type="button">Close</button>';
+  d.querySelector('button').onclick=()=>dlg.close();form.after(d)};
+const send2=async intent=>{
+  if(!checkIds(['fphone','fitems']))return;
   const file=$('kitphoto').files[0],items=$('fitems').value.trim();
-  const intent=file||items?'video':'touch';
+  if(intent==='video'&&!file&&!items){note.textContent='Add a photo or the items in your kit. No kit handy? Press Skip.';return}
+  busy(true);note.textContent='Sending...';
+  try{const photo=file?await shrink(file):'';
+    await post({id:rid,step:2,company:$('fcompany').value,email:$('femail').value,phone:$('fphone').value,volume:$('fvolume').value,items,photo,intent});
+    finish(intent)}catch(err){note.textContent='That did not go through. Please try again.'}
+  busy(false)};
+form.addEventListener('submit',async e=>{e.preventDefault();
   if(!ENDPOINT){note.textContent='Preview only. The form is not connected to the Google Sheet yet, so nothing was sent.';return}
-  $('fsend').disabled=true;note.textContent='Sending...';
-  try{
-    const photo=file?await shrink(file):'';
-    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({company:$('fcompany').value,email:$('femail').value,phone:$('fphone').value,volume:$('fvolume').value,items,photo,intent})});
-    form.reset();$('fpick').textContent='Tap to choose a photo';relabel();
-    form.hidden=true;note.textContent='';const d=document.createElement('div');d.className='done';d.setAttribute('role','status');
-    d.innerHTML='<h3>Got it.</h3><p>'+(intent==='video'?'We are building a copy of your kit and filming Honey packing it. Your video comes to your work email.':'Siddharth will get back to you at your work email.')+'</p><p>Questions before then? Call or text Siddharth at <a href="tel:+16284444060">+1 (628) 444-4060</a>.</p><button class="btn" type="button">Close</button>';
-    d.querySelector('button').onclick=()=>dlg.close();form.after(d);
-  }catch(err){note.textContent='That did not go through. Please try again.'}
-  $('fsend').disabled=false});
+  if(step===2)return send2('video');
+  if(!checkIds(['fcompany','femail']))return;
+  if(!rid)rid=(self.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+  busy(true);note.textContent='Saving...';
+  try{await post({id:rid,step:1,company:$('fcompany').value,email:$('femail').value});show(2);$('kitphoto').parentNode.focus()}
+  catch(err){note.textContent='That did not go through. Please try again.'}
+  busy(false)});
+$('fskip').addEventListener('click',()=>send2('touch'));
+$('fback').addEventListener('click',()=>show(1));
 }
 </script>
 </body>
