@@ -86,6 +86,8 @@ h2{font-size:clamp(40px,7.4vw,104px)}
 .price .big{font:800 clamp(110px,26vw,380px)/.8 Fraunces,serif;letter-spacing:-.04em}
 .price .f{font-size:clamp(32px,5.4vw,76px);font-weight:600;padding-bottom:.1em}
 .note{margin-top:30px;font-size:17px;max-width:52ch}
+.pcta{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;font-size:17px}
+.pcta a{white-space:nowrap;color:inherit}
 .faq>div{max-width:980px}
 details{border-top:2px solid currentColor;padding:22px 0}
 details:last-child{border-bottom:2px solid currentColor}
@@ -153,7 +155,6 @@ h1,h2,h3,figcaption{text-wrap:balance}
 
 <nav><div class="w">
   <a class="logo" href="#top"><span class="eyes"><i></i><i></i></span>Honey</a>
-  <button class="btn s cta" type="button">Get your video</button>
 </div></nav>
 
 <header class="hero" id="top"><div class="w">
@@ -201,6 +202,7 @@ h1,h2,h3,figcaption{text-wrap:balance}
 <section class="paper"><div class="w">
   <h2 class="price"><span class="big">40&cent;</span><span class="f">per package.<br>Nothing else.</span></h2>
   <p class="note">Example price for a five-item kit. Your price matches what you pay flex labor for the same package today.</p>
+  <p class="pcta"><button class="btn talk" type="button">Get in touch</button><span>or call Siddharth at <a href="tel:+16284444060">+1 (628) 444-4060</a></span></p>
 </div></section>
 
 <section aria-labelledby="faqh"><div class="w faq">
@@ -319,10 +321,12 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 // Paste the Google Apps Script web app URL here (see honey-form-to-sheet.gs). Empty = preview mode.
 const ENDPOINT='https://script.google.com/macros/s/AKfycbzc7yAKMbNOqqMlV6QI5HrtrHkqsMkYPL0nEmOT7MHPo6ElkfBi8EA7N5aj_ER_brBZ/exec';
 const $=i=>document.getElementById(i),note=$('fnote'),form=$('kitform');
-let rid='',step=1;
+let rid='',step=1,mode='video';
+const setMode=m=>{mode=m;$('dh').textContent=m==='touch'?'Get in touch.':'Get your video.';$('fstep').hidden=m==='touch';$('s1').querySelector('p').textContent=m==='touch'?'Leave your details and Siddharth will get back to you.':'First, who should we send it to?';$('fnext').textContent=m==='touch'?'Send':'Continue'};
+document.querySelectorAll('.talk').forEach(b=>b.addEventListener('click',()=>{setMode('touch');dlg.showModal?dlg.showModal():dlg.setAttribute('open','')}));
 const show=n=>{step=n;$('s1').hidden=n!==1;$('s2').hidden=n!==2;$('fstep').textContent='Step '+n+' of 2';note.textContent=''};
 $('kitphoto').addEventListener('change',e=>{const f=e.target.files[0];$('fpick').textContent=f?'Added: '+f.name+' (tap to change)':'Tap to choose a photo'});
-const restart=()=>{form.reset();$('fpick').textContent='Tap to choose a photo';rid='';show(1)};
+const restart=()=>{form.reset();$('fpick').textContent='Tap to choose a photo';rid='';show(1);setMode('video')};
 dlg.addEventListener('close',()=>{const d=dlg.querySelector('.done');if(d){d.remove();form.hidden=false}restart()});
 const shrink=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82).split(',')[1])};im.onerror=no;im.src=URL.createObjectURL(f)});
 const letters=v=>(v.match(/\p{L}/gu)||[]).length;
@@ -356,7 +360,9 @@ form.addEventListener('submit',async e=>{e.preventDefault();
   if(!checkIds(['fcompany','femail']))return;
   if(!rid)rid=(self.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
   busy(true);note.textContent='Saving...';
-  try{await post({id:rid,step:1,company:$('fcompany').value,email:$('femail').value});show(2);$('kitphoto').parentNode.focus()}
+  try{await post({id:rid,step:1,company:$('fcompany').value,email:$('femail').value});
+    if(mode==='touch'){await post({id:rid,step:2,company:$('fcompany').value,email:$('femail').value,phone:'',volume:'',items:'',photo:'',intent:'touch'});finish('touch')}
+    else{show(2);$('kitphoto').parentNode.focus()}}
   catch(err){note.textContent='That did not go through. Please try again.'}
   busy(false)});
 $('fskip').addEventListener('click',()=>send2('touch'));
