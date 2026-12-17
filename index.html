@@ -1,16 +1,16 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Honey Robotics</title>
-<meta name="description" content="&#160;">
+<title>Honey Robotics: robots for packing &amp; kitting</title>
+<meta name="description" content="Robots for packing and kitting. We send a packer and a robot. Pay per package.">
 <meta name="theme-color" content="#2A1A0E">
-<meta property="og:title" content="Honey Robotics">
-<meta property="og:description" content="&#160;">
+<meta property="og:title" content="Honey Robotics: robots for packing &amp; kitting">
+<meta property="og:description" content="Robots for packing and kitting. We send a packer and a robot. Pay per package.">
 <meta property="og:url" content="https://honey-robotics.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Honey Robotics">
+<meta property="og:site_name" content="Honey Robotics: robots for packing &amp; kitting">
 <meta property="og:image" content="https://honey-robotics.com/og-dark.png">
 <meta property="og:image:secure_url" content="https://honey-robotics.com/og-dark.png">
 <meta property="og:image:type" content="image/png">
@@ -19,69 +19,323 @@
 <meta property="og:image:alt" content="Two eyes in the dark.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Honey Robotics">
-<meta name="twitter:description" content="&#160;">
+<meta name="twitter:description" content="Robots for packing and kitting. We send a packer and a robot. Pay per package.">
 <meta name="twitter:image" content="https://honey-robotics.com/og-dark.png">
 <link rel="canonical" href="https://honey-robotics.com/">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F6B27A'/%3E%3Crect x='17' y='16' width='10' height='32' rx='5' fill='%232A1A0E'/%3E%3Crect x='37' y='16' width='10' height='32' rx='5' fill='%232A1A0E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap">
 <style>
-html,body{margin:0;height:100%}
-body{background:#2A1A0E;color:#2A1A0E;font-family:Fraunces,Georgia,serif;-webkit-font-smoothing:antialiased}
-@keyframes room{0%,60%{background-color:#2A1A0E}100%{background-color:#F6B27A}}
-@keyframes eyecolor{0%,60%{background-color:#F6B27A}100%{background-color:#2A1A0E}}
-@keyframes firstblink{0%,38%{transform:scaleY(1)}42%{transform:scaleY(0.06)}46%{transform:scaleY(1)}100%{transform:scaleY(1)}}
-@keyframes blink{0%,100%{transform:scaleY(1)}3%{transform:scaleY(0.06)}6%{transform:scaleY(1)}48%{transform:scaleY(1)}51%{transform:scaleY(0.06)}54%{transform:scaleY(1)}}
-@keyframes words{0%,80%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
-@keyframes duck{0%{transform:translateY(0)}100%{transform:translateY(0.95em)}}
-@keyframes seek{
-  0%{transform:translate(calc(-1 * var(--reach)),0)}
-  5%{transform:translate(calc(-1 * var(--reach)),-0.95em)}
-  22%{transform:translate(calc(-1 * var(--reach)),-0.95em)}
-  26%{transform:translate(calc(-1 * var(--reach)),0)}
-  34%{transform:translate(var(--reach),0)}
-  38%{transform:translate(var(--reach),-0.95em)}
-  56%{transform:translate(var(--reach),-0.95em)}
-  60%{transform:translate(var(--reach),0)}
-  66%{transform:translate(0,0)}
-  70%{transform:translate(0,-0.95em)}
-  94%{transform:translate(0,-0.95em)}
-  98%{transform:translate(0,0)}
-  100%{transform:translate(calc(-1 * var(--reach)),0)}
-}
-.room{min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px;background:#F6B27A;animation:room 2.2s ease-in-out both}
-.block{display:flex;flex-direction:column;align-items:center;font-size:clamp(48px,9vw,140px);max-width:100%;width:100%}
-.slot{position:relative;height:0.62em;width:100%;z-index:1}
-.stage{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;animation:duck .55s cubic-bezier(.4,0,.6,1) 3.4s both}
-.seek{display:flex;gap:0.34em;--reach:max(0.9em,26vw);animation:seek 16s cubic-bezier(.3,.9,.3,1) 4.3s infinite}
-.eye{display:block;width:0.17em;height:0.52em;border-radius:999px;background:#2A1A0E;transform-origin:50% 50%;animation:eyecolor 2.2s ease-in-out both,firstblink 2.2s ease-in-out both,blink 4.6s ease-in-out 2.2s infinite}
-.eye.b{animation-delay:0s,0s,2.28s}
-.wall{position:relative;z-index:2;padding-top:0.28em;background:#F6B27A;width:100%;display:flex;justify-content:center;animation:room 2.2s ease-in-out both}
-h1{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1em;line-height:0.98;letter-spacing:-0.03em;text-align:center;text-wrap:balance;max-width:100%;animation:words 2.8s ease-out both}
-@media (prefers-reduced-motion: reduce){
-  .room,.wall,.stage,.seek,.eye,h1{animation:none}
-  .room,.wall{background:#F6B27A}
-  .stage{transform:none}
-}
+:root{color-scheme:light;--bg:#F6B27A;--ink:#2A1A0E;--band:#2A1A0E;--bandink:#F6B27A;--paper:#FFF4E8;--paperink:#2A1A0E;--btn:#2A1A0E;--btnink:#F6B27A;--btn2:#F6B27A;--btn2ink:#2A1A0E;--card:#FFF4E8;--cardink:#2A1A0E}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.f{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:.95;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 22px}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:84px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 30px/1 Fraunces,serif;letter-spacing:-.02em}
+.eyes{display:inline-flex;gap:7px;background:var(--ink);padding:9px 10px;border-radius:12px}
+.eyes i{width:7px;height:22px;border-radius:4px;background:var(--bg);animation:blink 5s infinite}
+@keyframes blink{0%,46%,54%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+.btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;background:var(--btn);color:var(--btnink);text-decoration:none;font-weight:600;padding:18px 30px;border-radius:999px;font-size:18px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.btn.s{padding:12px 20px;font-size:15px}
+.hero{padding:4vw 0 0}
+h1{font-size:clamp(54px,9vw,132px);font-weight:800}
+h1 em{font-style:italic;font-weight:500}
+.sub{font:500 clamp(26px,3.4vw,46px)/1.05 Fraunces,serif;letter-spacing:-.01em;margin:22px 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center}
+.act{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px 40px}
+.btn.big{font-size:20px;padding:19px 34px}
+.cap{font-size:15px;margin-top:12px;opacity:.8}
+.clip{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px #0005}
+.clip figcaption{position:absolute;inset:0 0 auto 0;z-index:1;padding:clamp(18px,3vw,36px) clamp(18px,3.2vw,40px) 90px;background:linear-gradient(#000c,#0000);color:#fff;font:600 clamp(22px,3.6vw,48px)/1.08 Fraunces,serif;letter-spacing:-.01em;text-shadow:0 1px 12px #0008;max-width:none}
+.mail{font-size:15px;margin-top:16px}
+.clip{margin:44px 0 -120px;position:relative;z-index:1}
+.clip video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000}
+.dark{background:var(--band);color:var(--bandink)}
+.dark.first{padding-top:200px}
+section{padding:96px 0}
+h2{font-size:clamp(40px,7.4vw,104px)}
+.lead{font-size:clamp(19px,2vw,24px);max-width:36ch;margin-top:22px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px}
+@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);color:var(--cardink);border-radius:26px;padding:0 24px 28px;overflow:hidden}
+.card img{width:calc(100% + 48px);max-width:none;margin:0 -24px 18px;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+.card .n{font:italic 500 20px Fraunces,serif;opacity:.6}
+.card h3{font-size:30px;line-height:1.05;margin:4px 0 8px}
+.sk{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:url(#pencil)}
+.sk .l{stroke-width:1.4;opacity:.55}
+.sk text{font:italic 500 20px Fraunces,serif;fill:currentColor;stroke:none}
+.traits{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+@media(max-width:820px){.traits{grid-template-columns:minmax(0,1fr)}}
+.r3d{aspect-ratio:1/1.08;max-height:640px;width:100%;cursor:grab;touch-action:pan-y}
+.r3d canvas{width:100%;height:100%;display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.any{display:grid;grid-template-columns:minmax(0,1fr)}
+.any div{border-top:3px solid currentColor;padding:18px 0 30px}
+.any h3{display:block;margin:0;font:800 clamp(44px,6vw,84px)/.95 Fraunces,serif;letter-spacing:-.02em}
+.any span{display:block;margin-top:12px;font-size:19px;max-width:30ch}
+.paper{background:var(--paper);color:var(--paperink)}
+.price{margin:0;line-height:1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 34px}
+.price .big{font:800 clamp(110px,26vw,380px)/.8 Fraunces,serif;letter-spacing:-.04em}
+.price .f{font-size:clamp(32px,5.4vw,76px);font-weight:600;padding-bottom:.1em}
+.note{margin-top:30px;font-size:17px;max-width:52ch}
+.faq>div{max-width:980px}
+details{border-top:2px solid currentColor;padding:22px 0}
+details:last-child{border-bottom:2px solid currentColor}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center;font:600 clamp(22px,2.6vw,30px)/1.15 Fraunces,serif;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:34px;font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:12px;max-width:58ch}
+.end{text-align:center;padding:120px 0}
+.end h2{margin-bottom:40px}
+.end .btn{background:var(--btn2);color:var(--btn2ink)}
+.team{display:flex;justify-content:center;gap:clamp(28px,6vw,80px);flex-wrap:wrap;margin-top:72px}
+.team figure{margin:0;width:190px}
+.team img{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto;filter:grayscale(1) contrast(1.05)}
+.team b{display:block;font:600 24px/1.1 Fraunces,serif;margin-top:14px}
+.team span{font-size:15px;opacity:.85}
+.call{margin-top:44px;font:500 clamp(22px,3vw,34px)/1.2 Fraunces,serif}
+.call a{text-decoration:none;border-bottom:2px solid currentColor}
+dialog{border:0;border-radius:28px;padding:0;width:min(560px,calc(100vw - 28px));background:var(--card);color:var(--cardink)}
+dialog::backdrop{background:#000a}
+dialog form{padding:30px 28px 28px;display:grid;gap:16px}
+dialog form[hidden]{display:none}
+dialog h3{font-size:36px}
+dialog label{display:grid;gap:6px;font-weight:600;font-size:15px}
+dialog input,dialog select,dialog textarea{font:16px Inter,sans-serif;padding:13px 14px;border:2px solid var(--cardink);border-radius:12px;background:transparent;color:inherit;width:100%;min-height:48px}
+dialog select{appearance:none;-webkit-appearance:none;padding-right:44px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23777' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center}
+dialog .bad{border-color:#C0341D}
+dialog .err{color:#C0341D;font-weight:500;font-size:13px;min-height:0}
+dialog .drop{border:2px dashed var(--cardink);border-radius:14px;padding:18px;text-align:center;font-weight:500;cursor:pointer}
+dialog .drop input{position:absolute;width:1px;height:1px;opacity:0}
+dialog .drop{position:relative;display:grid;gap:4px}
+dialog .drop:focus-within{outline:3px solid var(--cardink);outline-offset:2px}
+dialog .drop small{font-weight:400;font-size:14px;opacity:.75}
+dialog .done{text-align:center;padding:40px 28px 36px;display:grid;gap:14px}
+dialog .done p{font-size:17px;margin:0}
+dialog .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){dialog .two{grid-template-columns:minmax(0,1fr)}}
+dialog .btn{background:var(--cardink);color:var(--card);width:100%}
+dialog .x{position:absolute;right:16px;top:14px;border:0;background:none;font-size:30px;cursor:pointer;color:inherit;width:44px;height:44px}
+#fnote{font-size:14px;min-height:1.2em}
+h1,h2,h3,figcaption{text-wrap:balance}
+.call a{white-space:nowrap}
+@media(max-width:520px){.team{flex-wrap:nowrap;gap:16px}.team figure{width:150px}.team img{width:112px;height:112px}.clip figcaption{font-size:18px;padding:16px 18px 60px}}
+@media(max-width:820px){.card{display:flex;flex-direction:column;padding:24px 22px 0}
+.card picture{order:2;margin:-38% -22px 0;position:relative;z-index:0}
+.card img{width:100%;margin:0;aspect-ratio:1/1}
+.card .n,.card h3,.card p{position:relative;z-index:1;max-width:64%}
+.card h3{font-size:28px}.card p{font-size:16px;line-height:1.4}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main class="room">
-  <div class="block">
-    <div class="slot" aria-hidden="true">
-      <div class="stage">
-        <div class="seek">
-          <span class="eye a"></span>
-          <span class="eye b"></span>
-        </div>
-      </div>
-    </div>
-    <div class="wall">
-      <h1>Honey, someone's home.</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+<g id="arm"><rect x="-16" y="-22" width="32" height="22" rx="3"/><path d="M0-22 L-22-78 L-66-58"/><circle cx="-22" cy="-78" r="5"/><path d="M-66-58 l-12 -2 M-66-58 l-6 12"/></g>
+<g id="pal"><circle cx="0" cy="-104" r="14"/><path d="M0-90 V-40 M0-40 L-14 0 M0-40 L14 0 M0-76 L28-58"/></g>
+<g id="tbl"><path d="M0 0 H170 M14 0 V46 M156 0 V46"/></g>
+</defs></svg>
+
+<nav><div class="w">
+  <a class="logo" href="#top"><span class="eyes"><i></i><i></i></span>Honey</a>
+  <button class="btn s cta" type="button">Get your video</button>
+</div></nav>
+
+<header class="hero" id="top"><div class="w">
+  <h1>Robots for packing <em>&amp;</em> kitting.</h1>
+  <p class="sub">Pay per package. Nothing else.</p>
+  <div class="act">
+    <div>
+      <button class="btn big cta" type="button">Get your video</button>
+      <p class="cap">Send your kit's photo. See our robot pack it.</p>
     </div>
   </div>
-</main>
+  <figure class="clip" style="margin-inline:0"><video src="hero.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline aria-label="Honey robot arm packing a beauty kit into a box"></video></figure>
+</div></header>
+
+<section class="dark first"><div class="w">
+  <h2>We send a packer and a robot.</h2>
+  <p class="lead">Your packing gets done. You pay for the packages that go out the door.</p>
+  <div class="three">
+    <div class="card">
+      <picture><source media="(max-width:820px)" srcset="step1-sq.jpg" width="960" height="960"><img src="step1.jpg" alt="A Honey packer setting up the robot arm at a packing table" width="976" height="1220" loading="lazy"></picture>
+      <p class="n">one</p><h3>They arrive together.</h3><p>A Honey packer brings the robot to your floor and sets it at one of your tables.</p>
+    </div>
+    <div class="card">
+      <picture><source media="(max-width:820px)" srcset="step2-sq.jpg" width="960" height="960"><img src="step2.jpg" alt="The robot arm placing an item into a kit box beside a packages-packed counter" width="976" height="1220" loading="lazy"></picture>
+      <p class="n">two</p><h3>The work gets done.</h3><p>They pack your kits. Every package is counted, and that count is your bill.</p>
+    </div>
+    <div class="card">
+      <picture><source media="(max-width:820px)" srcset="step3-sq.jpg" width="960" height="960"><img src="step3.jpg" alt="A phone showing the Honey app with the robot running in the background" width="976" height="1220" loading="lazy"></picture>
+      <p class="n">three</p><h3>You keep the robot.</h3><p>Like Honey? Keep the robot, run it from an app, and pay per package.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="w traits">
+  <div class="r3d"><canvas id="r3d" aria-label="3D model of the Honey robot arm on its rolling, height-adjustable stand"></canvas></div>
+  <div class="any">
+    <div><h3>Any height.</h3><span>Rises and lowers to the table you already have.</span></div>
+    <div><h3>Anywhere.</h3><span>Rolls to whichever line is behind today.</span></div>
+    <div><h3>Any shift.</h3><span>Days, nights, weekends and peak.</span></div>
+    
+  </div>
+
+</div></section>
+
+<section class="paper"><div class="w">
+  <h2 class="price"><span class="big">40&cent;</span><span class="f">per package.<br>Nothing else.</span></h2>
+  <p class="note">Example price for a five-item kit. Your price matches what you pay flex labor for the same package today.</p>
+</div></section>
+
+<section aria-labelledby="faqh"><div class="w faq">
+  <h2 id="faqh" class="vh">Questions</h2>
+  <div>
+    <details><summary>What work can Honey do?</summary><p>Packing and kitting of items like bottles, jars, cartons, pouches and tubes into boxes, trays and mailers. Send a photo of your kit and we send back a video of Honey packing it.</p></details>
+    <details><summary>How fast is it?</summary><p>Today Honey packs at about half the speed of a person. It gets faster with every deployment. You pay per package, so the speed is our problem and never your cost.</p></details>
+    <details><summary>What do I pay?</summary><p>A fixed price per package, for example 40&cent; for a five-item kit. The packer, the robot, setup and repairs are all inside that price.</p></details>
+    <details><summary>What does the robot need on my floor?</summary><p>One packing table and a power outlet. That's it. Forget about the work.</p></details>
+    <details><summary>Can I keep the robot?</summary><p>Yes. When you like the results, the robot stays at the same price per package and your team runs it from the Honey app.</p></details>
+    <details><summary>Who is the packer you send?</summary><p>A trained Honey packer who runs the robot, handles the exceptions and makes sure your packages go out on time.</p></details>
+  </div>
+</div></section>
+
+<section class="dark end"><div class="w">
+  <h2>See Honey pack your kit.</h2>
+  <button class="btn cta" type="button">Get your video</button>
+  <div class="team">
+    <figure><img src="siddharth.jpg" alt="Siddharth" width="150" height="150"><b>Siddharth</b><span>Co-founder, CEO</span></figure>
+    <figure><img src="garvit.jpg" alt="Garvit" width="150" height="150"><b>Garvit</b><span>Co-founder, CTO</span></figure>
+  </div>
+  <p class="call">Call or text Siddharth: <a href="tel:+16284444060">+1 (628) 444-4060</a></p>
+</div></section>
+
+<dialog id="dlg" aria-labelledby="dh">
+  <form id="kitform" novalidate>
+    <button class="x" type="button" id="dx" aria-label="Close">&times;</button>
+    <h3 id="dh">Get your video.</h3>
+    <p>Send a photo of one kit, or list what goes in it. We send back a video of Honey packing it.</p>
+    <label class="drop">Photo of one packed kit<small id="fpick">Tap to choose a photo</small><input type="file" id="kitphoto" accept="image/*"></label>
+    <label>Or list the items in the kit<textarea id="fitems" rows="2" placeholder="Bottle, jar, soap carton, lip balm, box"></textarea></label>
+    <div class="two">
+      <label>Company<input id="fcompany" autocomplete="organization"></label>
+      <label>Work email<input id="femail" type="email" autocomplete="email" inputmode="email"></label>
+    </div>
+    <div class="two">
+      <label>Phone (optional)<input id="fphone" type="tel" autocomplete="tel"></label>
+      <label>Packages per week
+        <select id="fvolume"><option value="">Choose one</option><option>Under 1,000</option><option>1,000 to 10,000</option><option>10,000 to 50,000</option><option>Over 50,000</option></select>
+      </label>
+    </div>
+    <button class="btn" type="submit" id="fsend">Get my video</button>
+    <p id="fnote" role="status"></p>
+  </form>
+</dialog>
+
+<script src="three.min.js"></script>
+<script>
+{
+const cv=document.getElementById('r3d'),box=cv.parentElement;
+try{
+const T=THREE,R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.outputEncoding=T.sRGBEncoding;
+const S=new T.Scene(),C=new T.PerspectiveCamera(30,1,.1,50);C.position.set(0,1.3,4.1);C.lookAt(0,.98,0);
+S.add(new T.HemisphereLight(0xffffff,0x8a7a6a,.85));
+const sun=new T.DirectionalLight(0xffffff,.9);sun.position.set(2.5,5,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-2,right:2,top:3,bottom:-1});sun.shadow.radius=6;S.add(sun);
+const rim=new T.DirectionalLight(0xffffff,.35);rim.position.set(-3,2,-2);S.add(rim);
+const M=(c,r,m)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const dark=M(0x1d1c1b,.45,.35),steel=M(0xd9d5cf,.35,.6),pale=M(0xf3efe8,.6,.05),hot=M(0xff7a2f,.4,.1),rub=M(0x111111,.9,0);
+const mesh=(g,m,p)=>{const o=new T.Mesh(g,m);o.castShadow=true;o.receiveShadow=true;p.add(o);return o};
+const box3=(w,h,d,m,p)=>mesh(new T.BoxGeometry(w,h,d),m,p),cyl=(r,h,m,p,s=40)=>mesh(new T.CylinderGeometry(r,r,h,s),m,p);
+const G=p=>{const g=new T.Group();p.add(g);return g};
+const bot=G(S);
+// rolling base
+const base=box3(.78,.07,.62,dark,bot);base.position.y=.13;
+[[-.33,-.25],[.33,-.25],[-.33,.25],[.33,.25]].forEach(([x,z])=>{const w=cyl(.055,.05,rub,bot,24);w.rotation.z=Math.PI/2;w.position.set(x,.055,z);const f=box3(.05,.06,.05,steel,bot);f.position.set(x,.1,z)});
+// telescoping column
+const outer=box3(.15,.52,.15,steel,bot);outer.position.y=.43;
+const lift=G(bot);const inner=box3(.11,.6,.11,pale,lift);inner.position.y=-.3;
+const top=box3(.5,.035,.4,dark,lift);top.position.y=.018;
+const ring0=cyl(.115,.02,hot,lift);ring0.position.y=.045;
+// arm
+const j1=G(lift);j1.position.y=.055;cyl(.1,.13,dark,j1).position.y=.065;
+const sh=G(j1);sh.position.y=.16;const shc=cyl(.085,.2,dark,sh);shc.rotation.x=Math.PI/2;
+const up=box3(.085,.46,.1,pale,sh);up.position.y=.23;
+const el=G(sh);el.position.y=.46;const elc=cyl(.07,.18,dark,el);elc.rotation.x=Math.PI/2;const elr=cyl(.074,.03,hot,el);elr.rotation.x=Math.PI/2;
+const fo=box3(.07,.4,.08,pale,el);fo.position.y=.2;
+const wr=G(el);wr.position.y=.4;const wrc=cyl(.052,.13,dark,wr);wrc.rotation.x=Math.PI/2;
+const hand=G(wr);cyl(.04,.09,dark,hand).position.y=.06;box3(.15,.03,.06,dark,hand).position.y=.115;
+const f1=box3(.018,.11,.05,dark,hand),f2=box3(.018,.11,.05,dark,hand);f1.position.set(-.05,.18,0);f2.position.set(.05,.18,0);
+const kit=box3(.07,.07,.07,hot,hand);kit.position.y=.2;
+// soft ground shadow
+const gr=new T.Mesh(new T.PlaneGeometry(8,8),new T.ShadowMaterial({opacity:.22}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;S.add(gr);
+let yaw=-.6,drag=null,vel=.0035,on=true;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const size=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
+new ResizeObserver(size).observe(box);size();
+const frame=ms=>{const t=still?2:ms/1000;
+  lift.position.y=.72+.2*(.5+.5*Math.sin(t*.7));
+  j1.rotation.y=.5*Math.sin(t*.45);sh.rotation.z=-.55+.18*Math.sin(t*.6);el.rotation.z=1.5+.25*Math.sin(t*.6+1);wr.rotation.z=.75-.2*Math.sin(t*.6+.5);
+  if(!drag&&!still)yaw+=vel;bot.rotation.y=yaw;R.render(S,C);
+  if(on&&!still)requestAnimationFrame(frame)};
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(frame)}else on=v}).observe(box);
+box.addEventListener('pointerdown',e=>{drag=e.clientX;box.setPointerCapture(e.pointerId)});
+box.addEventListener('pointermove',e=>{if(drag!==null){yaw+=(e.clientX-drag)*.01;drag=e.clientX;if(still)frame(0)}});
+box.addEventListener('pointerup',()=>drag=null);box.addEventListener('pointercancel',()=>drag=null);
+requestAnimationFrame(frame);
+}catch(err){box.style.display='none'}
+}
+</script>
+<script>
+{
+const dlg=document.getElementById('dlg');
+document.querySelectorAll('.cta').forEach(b=>b.addEventListener('click',()=>dlg.showModal?dlg.showModal():dlg.setAttribute('open','')));
+document.getElementById('dx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+// Paste the Google Apps Script web app URL here (see honey-form-to-sheet.gs). Empty = preview mode.
+const ENDPOINT='https://script.google.com/macros/s/AKfycbzc7yAKMbNOqqMlV6QI5HrtrHkqsMkYPL0nEmOT7MHPo6ElkfBi8EA7N5aj_ER_brBZ/exec';
+const $=i=>document.getElementById(i),note=$('fnote'),form=$('kitform');
+$('kitphoto').addEventListener('change',e=>{const f=e.target.files[0];$('fpick').textContent=f?'Added: '+f.name+' (tap to change)':'Tap to choose a photo'});
+dlg.addEventListener('close',()=>{const d=dlg.querySelector('.done');if(d){d.remove();form.hidden=false;note.textContent=''}});
+const shrink=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82).split(',')[1])};im.onerror=no;im.src=URL.createObjectURL(f)});
+const letters=v=>(v.match(/\p{L}/gu)||[]).length;
+const rules={
+  fcompany:v=>v.length<2||letters(v)<2||!/^[\p{L}\p{N}]/u.test(v)?'Enter your company name.':'',
+  femail:v=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)?'':'Enter a work email, like name@company.com.',
+  fphone:v=>{if(!v)return'';const d=v.replace(/\D/g,'');return /^[+\d\s().-]+$/.test(v)&&d.length>=7&&d.length<=15?'':'Enter a phone number with 7 to 15 digits, or leave it empty.'},
+  fitems:v=>!v||letters(v)>=3?'':'List the items, like: bottle, jar, box.',
+  fvolume:v=>v?'':'Choose your packages per week.'};
+const check=id=>{const el=$(id),msg=rules[id](el.value.trim());let n=el.parentNode.querySelector('.err');
+  if(!n){n=document.createElement('span');n.className='err';n.setAttribute('role','alert');el.parentNode.appendChild(n)}
+  n.textContent=msg;el.classList.toggle('bad',!!msg);el.setAttribute('aria-invalid',msg?'true':'false');return !msg};
+const checkAll=()=>{let first=null;Object.keys(rules).forEach(id=>{if(!check(id)&&!first)first=$(id)});if(first)first.focus();return !first};
+Object.keys(rules).forEach(id=>{$(id).addEventListener('blur',()=>check(id));$(id).addEventListener('input',()=>{if($(id).classList.contains('bad'))check(id)})});
+form.addEventListener('submit',async e=>{e.preventDefault();
+  if(!checkAll())return;
+  const file=$('kitphoto').files[0],items=$('fitems').value.trim();
+  if(!file&&!items){note.textContent='Add a photo of one kit, or list its items.';return}
+  if(!ENDPOINT){note.textContent='Preview only. The form is not connected to the Google Sheet yet, so nothing was sent.';return}
+  $('fsend').disabled=true;note.textContent='Sending...';
+  try{
+    const photo=file?await shrink(file):'';
+    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({company:$('fcompany').value,email:$('femail').value,phone:$('fphone').value,volume:$('fvolume').value,items,photo})});
+    form.reset();$('fpick').textContent='Tap to choose a photo';
+    form.hidden=true;note.textContent='';const d=document.createElement('div');d.className='done';d.setAttribute('role','status');
+    d.innerHTML='<h3>Got it.</h3><p>We are building a copy of your kit and filming Honey packing it. Your video comes to your work email.</p><p>Questions before then? Call or text Siddharth at <a href="tel:+16284444060">+1 (628) 444-4060</a>.</p><button class="btn" type="button">Close</button>';
+    d.querySelector('button').onclick=()=>dlg.close();form.after(d);
+  }catch(err){note.textContent='That did not go through. Please try again.'}
+  $('fsend').disabled=false});
+}
+</script>
 </body>
 </html>
