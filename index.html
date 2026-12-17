@@ -125,9 +125,6 @@ dialog .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1
 @media(max-width:520px){dialog .two{grid-template-columns:minmax(0,1fr)}}
 dialog .btn{background:var(--cardink);color:var(--card);width:100%}
 .done a{white-space:nowrap}
-dialog .acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-dialog .btn.ghost{background:transparent;color:var(--cardink);box-shadow:inset 0 0 0 2px var(--cardink)}
-@media(max-width:420px){dialog .acts{grid-template-columns:1fr}}
 dialog .x{position:absolute;right:16px;top:14px;border:0;background:none;font-size:30px;cursor:pointer;color:inherit;width:44px;height:44px}
 #fnote{font-size:14px;min-height:1.2em}
 h1,h2,h3,figcaption{text-wrap:balance}
@@ -227,9 +224,9 @@ h1,h2,h3,figcaption{text-wrap:balance}
   <form id="kitform" novalidate>
     <button class="x" type="button" id="dx" aria-label="Close">&times;</button>
     <h3 id="dh">Get your video.</h3>
-    <p>Add a photo of one kit or list its items, and we send back a video of Honey packing it. No kit handy? Just get in touch.</p>
-    <label class="drop">Photo of one packed kit (optional)<small id="fpick">Tap to choose a photo</small><input type="file" id="kitphoto" accept="image/*"></label>
-    <label>Or list the items in the kit (optional)<textarea id="fitems" rows="2" placeholder="Bottle, jar, soap carton, lip balm, box"></textarea></label>
+    <p>Add a photo or the items in one kit to get a video of Honey packing it.</p>
+    <label class="drop">Photo of one packed kit<small id="fpick">Tap to choose a photo</small><input type="file" id="kitphoto" accept="image/*"></label>
+    <label>Or list the items in the kit<textarea id="fitems" rows="2" placeholder="Bottle, jar, soap carton, lip balm, box"></textarea></label>
     <div class="two">
       <label>Company<input id="fcompany" autocomplete="organization"></label>
       <label>Work email<input id="femail" type="email" autocomplete="email" inputmode="email"></label>
@@ -240,7 +237,7 @@ h1,h2,h3,figcaption{text-wrap:balance}
         <select id="fvolume"><option value="">Choose one</option><option>Under 1,000</option><option>1,000 to 10,000</option><option>10,000 to 50,000</option><option>Over 50,000</option></select>
       </label>
     </div>
-    <div class="acts"><button class="btn" type="submit" id="fsend" value="video">Get my video</button><button class="btn ghost" type="submit" id="ftouch" value="touch">Get in touch</button></div>
+    <button class="btn" type="submit" id="fsend">Get in touch</button>
     <p id="fnote" role="status"></p>
   </form>
 </dialog>
@@ -309,7 +306,10 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 // Paste the Google Apps Script web app URL here (see honey-form-to-sheet.gs). Empty = preview mode.
 const ENDPOINT='https://script.google.com/macros/s/AKfycbzc7yAKMbNOqqMlV6QI5HrtrHkqsMkYPL0nEmOT7MHPo6ElkfBi8EA7N5aj_ER_brBZ/exec';
 const $=i=>document.getElementById(i),note=$('fnote'),form=$('kitform');
-$('kitphoto').addEventListener('change',e=>{const f=e.target.files[0];$('fpick').textContent=f?'Added: '+f.name+' (tap to change)':'Tap to choose a photo'});
+const hasKit=()=>!!$('kitphoto').files[0]||!!$('fitems').value.trim();
+const relabel=()=>{$('fsend').textContent=hasKit()?'Get my video':'Get in touch'};
+$('kitphoto').addEventListener('change',e=>{const f=e.target.files[0];$('fpick').textContent=f?'Added: '+f.name+' (tap to change)':'Tap to choose a photo';relabel()});
+$('fitems').addEventListener('input',relabel);
 dlg.addEventListener('close',()=>{const d=dlg.querySelector('.done');if(d){d.remove();form.hidden=false;note.textContent=''}});
 const shrink=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82).split(',')[1])};im.onerror=no;im.src=URL.createObjectURL(f)});
 const letters=v=>(v.match(/\p{L}/gu)||[]).length;
@@ -325,21 +325,20 @@ const check=id=>{const el=$(id),msg=rules[id](el.value.trim());let n=el.parentNo
 const checkAll=()=>{let first=null;Object.keys(rules).forEach(id=>{if(!check(id)&&!first)first=$(id)});if(first)first.focus();return !first};
 Object.keys(rules).forEach(id=>{$(id).addEventListener('blur',()=>check(id));$(id).addEventListener('input',()=>{if($(id).classList.contains('bad'))check(id)})});
 form.addEventListener('submit',async e=>{e.preventDefault();
-  const intent=e.submitter&&e.submitter.value==='touch'?'touch':'video';
   if(!checkAll())return;
   const file=$('kitphoto').files[0],items=$('fitems').value.trim();
-  if(intent==='video'&&!file&&!items){note.textContent='To film your kit we need a photo or its items. Or press Get in touch.';return}
+  const intent=file||items?'video':'touch';
   if(!ENDPOINT){note.textContent='Preview only. The form is not connected to the Google Sheet yet, so nothing was sent.';return}
-  $('fsend').disabled=$('ftouch').disabled=true;note.textContent='Sending...';
+  $('fsend').disabled=true;note.textContent='Sending...';
   try{
     const photo=file?await shrink(file):'';
     await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({company:$('fcompany').value,email:$('femail').value,phone:$('fphone').value,volume:$('fvolume').value,items,photo,intent})});
-    form.reset();$('fpick').textContent='Tap to choose a photo';
+    form.reset();$('fpick').textContent='Tap to choose a photo';relabel();
     form.hidden=true;note.textContent='';const d=document.createElement('div');d.className='done';d.setAttribute('role','status');
     d.innerHTML='<h3>Got it.</h3><p>'+(intent==='video'?'We are building a copy of your kit and filming Honey packing it. Your video comes to your work email.':'Siddharth will get back to you at your work email.')+'</p><p>Questions before then? Call or text Siddharth at <a href="tel:+16284444060">+1 (628) 444-4060</a>.</p><button class="btn" type="button">Close</button>';
     d.querySelector('button').onclick=()=>dlg.close();form.after(d);
   }catch(err){note.textContent='That did not go through. Please try again.'}
-  $('fsend').disabled=$('ftouch').disabled=false});
+  $('fsend').disabled=false});
 }
 </script>
 </body>
