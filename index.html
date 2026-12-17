@@ -105,6 +105,9 @@ details p{margin-top:12px;max-width:58ch}
 .team{display:flex;justify-content:center;gap:clamp(28px,6vw,80px);flex-wrap:wrap;margin-top:72px}
 .team figure{margin:0;width:190px}
 .team img{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto;filter:grayscale(1) contrast(1.05)}
+.team a{display:block;border-radius:50%;width:fit-content;margin:0 auto;transition:transform .15s}
+.team a:hover{transform:translateY(-2px)}
+.team a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .team b{display:block;font:600 24px/1.1 Fraunces,serif;margin-top:14px}
 .team span{font-size:15px;opacity:.85}
 .team small{display:block;font-size:14px;line-height:1.35;opacity:.7;margin-top:6px}
@@ -227,8 +230,8 @@ h1,h2,h3,figcaption{text-wrap:balance}
   <h2>See Honey pack your kit.</h2>
   <button class="btn cta" type="button">Get your video</button>
   <div class="team">
-    <figure><img src="siddharth.jpg" alt="Siddharth" width="150" height="150"><b>Siddharth</b><span>Co-founder, CEO</span><small>Founded Able Jobs, acquired by Instawork.</small></figure>
-    <figure><img src="garvit.jpg" alt="Garvit" width="150" height="150"><b>Garvit</b><span>Co-founder, CTO</span></figure>
+    <figure><a href="https://www.linkedin.com/in/siddharthsrivastav/" target="_blank" rel="noopener" aria-label="Siddharth on LinkedIn"><img src="siddharth.jpg" alt="Siddharth" width="150" height="150"></a><b>Siddharth</b><span>Co-founder, CEO</span><small>Founded Able Jobs, acquired by Instawork.</small></figure>
+    <figure><a href="https://www.linkedin.com/in/gpahal/" target="_blank" rel="noopener" aria-label="Garvit on LinkedIn"><img src="garvit.jpg" alt="Garvit" width="150" height="150"></a><b>Garvit</b><span>Co-founder, CTO</span></figure>
   </div>
   <p class="call">Call or text Siddharth: <a href="tel:+16284444060">+1 (628) 444-4060</a></p>
 </div></section>
